@@ -1,0 +1,91 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+<h1>@ViewData["Title"]</h1>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cascading + Searchable Dropdown (Select2)</title>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Select2 -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        select {
+            width: 250px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Cascading Dropdown (Country → City)</h2>
+
+    <!-- Country -->
+    <label>Select Country:</label>
+    <br>
+    <select id="country">
+        <option value="">Select Country</option>
+        <option value="pakistan">Pakistan</option>
+        <option value="india">India</option>
+        <option value="usa">USA</option>
+    </select>
+
+    <br>
+    <br>
+
+    <!-- City -->
+    <label>Select City:</label>
+    <br>
+    <select id="city">
+        <option value="">Select City</option>
+    </select>
+
+    <script>
+        $(document).ready(function () {
+
+            // Activate Select2 on both dropdowns
+            $('#country').select2();
+            $('#city').select2();
+
+            // City data as a JS object
+            var cities = {
+                pakistan: ["Lahore", "Karachi", "Islamabad", "Multan"],
+                india: ["Delhi", "Mumbai", "Kolkata", "Chennai"],
+                usa: ["New York", "Los Angeles", "Chicago", "Houston"]
+            };
+
+            // When country changes
+            $('#country').on('change', function () {
+
+                var country = $(this).val();   // selected country
+                $('#city').empty();            // clear dropdown
+
+                $('#city').append('<option value="">Select City</option>');
+
+                if (country && cities[country]) {
+
+                    // Add cities related to selected country
+                    $.each(cities[country], function (index, cityName) {
+                        $('#city').append('<option value="' + cityName + '">' + cityName + '</option>');
+                    });
+                }
+
+                // Refresh Select2
+                $('#city').trigger('change');
+            });
+
+        });
+    </script>
+
+</body>
+</html>
